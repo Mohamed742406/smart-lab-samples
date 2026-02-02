@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Navy Blue Theme - Light */
+  --navy-950: #020617;
+  --navy-900: #0a1628;
+  --navy-800: #0f1f3d;
+  --navy-700: #162b4d;
+  --navy-600: #1e3a66;
+  --navy-500: #264b80;
+  --navy-400: #3d6bb3;
+  --navy-300: #6b9bd9;
+  --navy-200: #a8c8f0;
+  --navy-100: #d6e8ff;
+  --navy-50: #f0f7ff;
+  
+  /* Accent Colors */
+  --accent-gold: #d4a853;
+  --accent-success: #22c55e;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  
+  /* Shadcn Theme Variables - Light */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 217 65% 22%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 217 65% 22%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 222 47% 6%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 8%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 47% 8%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217 65% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 33% 14%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 14%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 217 33% 14%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217 33% 18%;
+  --input: 217 33% 18%;
+  --ring: 217 65% 40%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  /* Arabic font support */
+  html[lang="ar"] body {
+    font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  /* RTL Support */
+  [dir="rtl"] {
+    text-align: right;
+  }
+  
+  [dir="rtl"] .ltr-only {
+    direction: ltr;
+    text-align: left;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--navy-50);
+  }
+  
+  .dark ::-webkit-scrollbar-track {
+    background: var(--navy-900);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--navy-400);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--navy-500);
+  }
+}
+
+@layer components {
+  /* Navy Blue Theme Classes */
+  .bg-navy-950 { background-color: var(--navy-950); }
+  .bg-navy-900 { background-color: var(--navy-900); }
+  .bg-navy-800 { background-color: var(--navy-800); }
+  .bg-navy-700 { background-color: var(--navy-700); }
+  .bg-navy-600 { background-color: var(--navy-600); }
+  .bg-navy-500 { background-color: var(--navy-500); }
+  .bg-navy-400 { background-color: var(--navy-400); }
+  .bg-navy-100 { background-color: var(--navy-100); }
+  .bg-navy-50 { background-color: var(--navy-50); }
+  
+  .text-navy-950 { color: var(--navy-950); }
+  .text-navy-900 { color: var(--navy-900); }
+  .text-navy-800 { color: var(--navy-800); }
+  .text-navy-700 { color: var(--navy-700); }
+  .text-navy-600 { color: var(--navy-600); }
+  .text-navy-500 { color: var(--navy-500); }
+  .text-navy-400 { color: var(--navy-400); }
+  .text-navy-300 { color: var(--navy-300); }
+  
+  .border-navy-200 { border-color: var(--navy-200); }
+  .border-navy-300 { border-color: var(--navy-300); }
+  
+  /* Accent Colors */
+  .text-accent-gold { color: var(--accent-gold); }
+  .bg-accent-gold { background-color: var(--accent-gold); }
+  
+  /* Status Colors */
+  .status-pending {
+    @apply bg-amber-100 text-amber-800 border-amber-200;
+  }
+  
+  .status-approved {
+    @apply bg-emerald-100 text-emerald-800 border-emerald-200;
+  }
+  
+  .status-locked {
+    @apply bg-rose-100 text-rose-800 border-rose-200;
+  }
+  
+  .status-rejected {
+    @apply bg-red-100 text-red-800 border-red-200;
+  }
+  
+  /* Card Styles */
+  .card-hover {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .card-hover:hover {
+    @apply shadow-lg -translate-y-1;
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-navy-600 text-white px-6 py-2.5 rounded-lg font-medium
+           transition-all duration-200 hover:bg-navy-700 
+           focus:ring-2 focus:ring-navy-400 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-navy-700 border border-navy-300 px-6 py-2.5 rounded-lg font-medium
+           transition-all duration-200 hover:bg-navy-50 
+           focus:ring-2 focus:ring-navy-400 focus:ring-offset-2;
+  }
+  
+  /* Input Styles */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-300 
+           focus:border-navy-500 focus:ring-2 focus:ring-navy-200 
+           transition-all duration-200 outline-none;
+  }
+  
+  /* Table Styles */
+  .table-header {
+    @apply bg-navy-50 text-navy-800 font-semibold text-sm uppercase tracking-wider;
+  }
+  
+  /* Sidebar Styles */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-navy-100 
+           transition-all duration-200 hover:bg-navy-700 hover:text-white;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-navy-600 text-white;
+  }
+  
+  /* Animation Classes */
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .slide-in {
+    animation: slideIn 0.3s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideIn {
+    from { 
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fadeIn {
+    animation: fadeInUp 0.4s ease-out forwards;
+    opacity: 0;
+  }
+  
+  /* RTL Specific Adjustments */
+  [dir="rtl"] .sidebar-icon {
+    @apply ml-3 mr-0;
+  }
+  
+  [dir="rtl"] .input-icon {
+    @apply right-3 left-auto;
+  }
+  
+  [dir="rtl"] .badge-icon {
+    @apply ml-1.5 mr-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .font-arabic {
+    font-family: 'Cairo', sans-serif;
+  }
+  
+  .font-english {
+    font-family: 'Inter', sans-serif;
+  }
+}
