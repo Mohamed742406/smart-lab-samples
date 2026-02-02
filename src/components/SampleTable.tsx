@@ -137,6 +137,48 @@ export const SampleTable = ({
     currentPage * itemsPerPage
   );
 
+  // Export to Excel (CSV)
+  const exportToExcel = () => {
+    const headers = [
+      t('sampleId'),
+      t('sampleName'),
+      t('material'),
+      t('status'),
+      t('dateAdded'),
+      language === 'ar' ? 'أضيفت بواسطة' : 'Added By'
+    ];
+
+    const rows = filteredAndSortedSamples.map(sample => [
+      sample.id,
+      sample.name,
+      t(sample.material),
+      t(sample.status),
+      sample.dateAdded,
+      sample.addedBy
+    ]);
+
+    const csv = [
+      headers.join(','),
+      ...rows.map(row => row.join(','))
+    ].join('\n');
+
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `samples_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+  };
+
+  // Export to PDF
+  const exportToPDF = () => {
+    window.print();
+  };
+
+  // Print
+  const handlePrint = () => {
+    window.print();
+  };
+
   const getStatusBadge = (status: SampleStatus) => {
     const statusClasses = {
       pending: 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800',
@@ -251,15 +293,24 @@ export const SampleTable = ({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="dark:bg-gray-800 dark:border-gray-700">
-              <DropdownMenuItem className="dark:text-gray-200 dark:focus:bg-navy-800">
+              <DropdownMenuItem 
+                onClick={exportToExcel}
+                className="dark:text-gray-200 dark:focus:bg-navy-800 cursor-pointer"
+              >
                 <Download className="w-4 h-4 mr-2" />
                 Excel
               </DropdownMenuItem>
-              <DropdownMenuItem className="dark:text-gray-200 dark:focus:bg-navy-800">
+              <DropdownMenuItem 
+                onClick={exportToPDF}
+                className="dark:text-gray-200 dark:focus:bg-navy-800 cursor-pointer"
+              >
                 <Download className="w-4 h-4 mr-2" />
                 PDF
               </DropdownMenuItem>
-              <DropdownMenuItem className="dark:text-gray-200 dark:focus:bg-navy-800">
+              <DropdownMenuItem 
+                onClick={handlePrint}
+                className="dark:text-gray-200 dark:focus:bg-navy-800 cursor-pointer"
+              >
                 <Printer className="w-4 h-4 mr-2" />
                 {language === 'ar' ? 'طباعة' : 'Print'}
               </DropdownMenuItem>

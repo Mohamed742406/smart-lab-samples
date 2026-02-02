@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { Beaker, User, Lock, Eye, EyeOff, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { LanguageToggle } from './LanguageToggle';
-import { ThemeToggle } from './ThemeToggle';
-import type { UserRole } from '@/types';
-import type { Language } from '@/i18n/translations';
+} from './ui/select';
+import LanguageToggle from './LanguageToggle';
+import ThemeToggle from './ThemeToggle';
+import type { UserRole } from '../types';
+import type { Language } from '../i18n/translations';
 
 type Theme = 'light' | 'dark' | 'system';
 
@@ -29,9 +29,9 @@ interface LoginScreenProps {
 export const LoginScreen = ({ 
   language, 
   onLanguageChange, 
-  theme,
-  onThemeChange,
-  onLogin, 
+  theme, 
+  onThemeChange, 
+  onLogin,
   t 
 }: LoginScreenProps) => {
   const [username, setUsername] = useState('');
@@ -44,7 +44,7 @@ export const LoginScreen = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await new Promise(resolve => setTimeout(resolve, 1000));
     onLogin(username, password, role);
     setIsLoading(false);
   };
@@ -66,11 +66,7 @@ export const LoginScreen = ({
         </div>
         <div className="flex items-center gap-2">
           <ThemeToggle theme={theme} onThemeChange={onThemeChange} t={t} />
-          <LanguageToggle
-            language={language}
-            onLanguageChange={onLanguageChange}
-            t={t as (key: 'english' | 'arabic' | 'languageToggle') => string}
-          />
+          <LanguageToggle language={language} onLanguageChange={onLanguageChange} t={t as (key: 'english' | 'arabic' | 'languageToggle') => string} />
         </div>
       </header>
 
@@ -82,12 +78,8 @@ export const LoginScreen = ({
             <div className="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-white/10 backdrop-blur-sm mb-4 border border-white/20 shadow-2xl animate-float">
               <Beaker className="w-12 h-12 text-white" />
             </div>
-            <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">
-              {t('loginTitle')}
-            </h1>
-            <p className="text-navy-200 text-lg">
-              {t('loginSubtitle')}
-            </p>
+            <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">{t('loginTitle')}</h1>
+            <p className="text-navy-200 text-lg">{t('loginSubtitle')}</p>
           </div>
 
           {/* Login Card */}
@@ -98,7 +90,7 @@ export const LoginScreen = ({
                 <Label htmlFor="username" className="text-navy-800 dark:text-gray-200 font-medium">
                   {t('username')}
                 </Label>
-                <div className={`relative transition-all duration-300 ${focusedField === 'username' ? 'transform scale-[1.02]' : ''}`}>
+                <div className={`relative transition-all duration-300 ${focusedField === 'username' ? 'transform scale-1.02' : ''}`}>
                   <User className={`absolute top-1/2 -translate-y-1/2 w-5 h-5 transition-colors ${language === 'ar' ? 'right-3' : 'left-3'} ${focusedField === 'username' ? 'text-navy-600' : 'text-navy-400'}`} />
                   <Input
                     id="username"
@@ -119,7 +111,7 @@ export const LoginScreen = ({
                 <Label htmlFor="password" className="text-navy-800 dark:text-gray-200 font-medium">
                   {t('password')}
                 </Label>
-                <div className={`relative transition-all duration-300 ${focusedField === 'password' ? 'transform scale-[1.02]' : ''}`}>
+                <div className={`relative transition-all duration-300 ${focusedField === 'password' ? 'transform scale-1.02' : ''}`}>
                   <Lock className={`absolute top-1/2 -translate-y-1/2 w-5 h-5 transition-colors ${language === 'ar' ? 'right-3' : 'left-3'} ${focusedField === 'password' ? 'text-navy-600' : 'text-navy-400'}`} />
                   <Input
                     id="password"
@@ -152,21 +144,17 @@ export const LoginScreen = ({
                     <SelectValue placeholder={t('selectRole')} />
                   </SelectTrigger>
                   <SelectContent className="dark:bg-gray-800 dark:border-gray-700">
-                    <SelectItem value="technician" className="py-2 dark:text-gray-200 dark:focus:bg-navy-800">
-                      {t('technician')}
-                    </SelectItem>
-                    <SelectItem value="engineer" className="py-2 dark:text-gray-200 dark:focus:bg-navy-800">
-                      {t('engineer')}
-                    </SelectItem>
+                    <SelectItem value="technician" className="py-2 dark:text-gray-200 dark:focus:bg-navy-800">{t('technician')}</SelectItem>
+                    <SelectItem value="engineer" className="py-2 dark:text-gray-200 dark:focus:bg-navy-800">{t('engineer')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               {/* Login Button */}
-              <Button
-                type="submit"
+              <Button 
+                type="submit" 
                 disabled={isLoading}
-                className="w-full bg-navy-600 hover:bg-navy-700 dark:bg-navy-500 dark:hover:bg-navy-600 text-white font-semibold py-3 h-12 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full bg-navy-600 hover:bg-navy-700 dark:bg-navy-500 dark:hover:bg-navy-600 text-white font-semibold py-3 h-12 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:transform hover:scale-1.02 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <span className="flex items-center gap-2">
@@ -185,21 +173,15 @@ export const LoginScreen = ({
             {/* Demo Credentials */}
             <div className="mt-6 p-4 bg-navy-50 dark:bg-navy-900/50 rounded-lg border border-navy-100 dark:border-navy-800">
               <p className="text-sm text-navy-600 dark:text-navy-300 text-center">
-                <span className="font-semibold">
-                  {language === 'ar' ? 'بيانات تجريبية: ' : 'Demo: '}
-                </span>
-                {language === 'ar' 
-                  ? 'أي اسم مستخدم وكلمة مرور' 
-                  : 'Any username & password'}
+                <span className="font-semibold">{language === 'ar' ? 'بيانات تجريبية: ' : 'Demo: '}</span>
+                {language === 'ar' ? 'أي اسم مستخدم وكلمة مرور' : 'Any username & password'}
               </p>
             </div>
           </div>
 
           {/* Footer */}
           <footer className="mt-8 text-center">
-            <p className="text-navy-200 dark:text-gray-400 text-sm">
-              {t('copyright')}
-            </p>
+            <p className="text-navy-200 dark:text-gray-400 text-sm">{t('copyright')}</p>
           </footer>
         </div>
       </main>
